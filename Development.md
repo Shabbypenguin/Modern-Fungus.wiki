@@ -87,7 +87,7 @@ docker run -p 8787:8787 fungus:local
 | `STATIC_DIR` | `./public` beside the server | Built client to serve |
 | `TRUST_PROXY` | off (`1` in the image) | Trust `CF-Connecting-IP` / `X-Forwarded-For` for per-address limits. Turn it on only behind a proxy. |
 
-Behind a reverse proxy, forward `/ws` as a WebSocket. Traefik and Cloudflare do that without extra configuration. `deploy/` has a compose include and a Traefik file rule as examples.
+Behind a reverse proxy, forward `/ws` as a WebSocket; most proxies (Traefik, Caddy, Cloudflare) do that without extra configuration. Run only one container, because rooms live in memory.
 
 ## The wiki
 Pages live in `docs/wiki` and are published to the GitHub wiki by `.github/workflows/wiki.yml` on every push to `main` that changes them. Edit them in the repository, not in the wiki, because the next sync overwrites wiki edits.
